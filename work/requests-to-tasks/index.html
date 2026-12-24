@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="umbra-ember" data-variant="ember" data-mode="night">
+<html lang="en" data-theme="umbra-cyanotype-dec" data-variant="cyanotype-dec" data-mode="night">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From vague requests to ready development tasks · Yehor Feshchenko</title>
-<meta name="description" content="The point where a business request becomes a task a developer can start without another round of questions.">
+<title>From vague requests to ready development tasks · Yehor Feshchenko, System Analyst · AI Integration</title>
+<meta name="description" content="At Lazerhouse, I&#39;m the person who turns business requests into development tasks. Here I explain what changed and what goes into a “ready” task.">
+<link rel="canonical" href="https://yehor.feshchenko.org/work/requests-to-tasks/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="From vague requests to ready development tasks · Yehor Feshchenko">
-<meta property="og:description" content="The point where a business request becomes a task a developer can start without another round of questions.">
+<meta property="og:title" content="From vague requests to ready development tasks · Yehor Feshchenko, System Analyst · AI Integration">
+<meta property="og:description" content="At Lazerhouse, I&#39;m the person who turns business requests into development tasks. Here I explain what changed and what goes into a “ready” task.">
+<meta property="og:url" content="https://yehor.feshchenko.org/work/requests-to-tasks/">
 <meta property="og:image" content="https://yehor.feshchenko.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,10 +19,10 @@
 <script>
 /* Pre-paint: Umbra variant follows the season, mode follows the saved choice, then the OS. */
 (function () {
-  var m = new Date().getMonth(), v = ["ash","ash","plum","plum","plum","pine","pine","pine","ember","ember","ember","ash"][m];
+  var m = new Date().getMonth(), v = ["cyanotype-jan", "cyanotype-feb", "corona-mar", "corona-apr", "corona-may", "corona-jun", "corona-jul", "corona-aug", "cyanotype-sep", "cyanotype-oct", "cyanotype-nov", "cyanotype-dec"][m];
   var mode = null;
   try { mode = localStorage.getItem("mode"); } catch (e) {}
-  if (!mode) mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+  if (mode !== "day" && mode !== "night") mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
   var r = document.documentElement;
   r.classList.add("js");
   r.dataset.variant = v; r.dataset.mode = mode;
@@ -32,57 +35,123 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="home mono" href="../../index.html"><span class="mark" aria-hidden="true">◈</span> Yehor Feshchenko</a>
-  <button class="mode" type="button" aria-label="Switch light or dark mode"><span aria-hidden="true">◐</span> <span class="mode-label">mode</span></button>
+  <a class="home" href="../../"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M16 1 31 16 16 31 1 16Zm0 7-8 8 8 8 8-8Z"/><path d="M16 12 20 16 16 20 12 16Z"/></svg>
+    <span>Yehor Feshchenko</span>
+  </a>
+  <nav class="anchors">
+    <a href="../../#work">Selected work</a>
+    <a href="../../#career">Career</a>
+    <a href="../../#skills">Skills</a>
+  </nav>
+  <div class="tools">
+    <button class="mode" type="button" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◐</span> Light mode</button>
+  </div>
 </header>
 <main id="main">
-<article class="case">
-  <p class="eyebrow mono"><a href="../../index.html">← all work</a> · Lazerhouse</p>
-  <h1>From vague requests to ready development tasks</h1>
-  <p class="pitch">The point where a business request becomes a task a developer can start without another round of questions.</p>
+<article class="case requests-to-tasks">
+  <header class="chapter">
+  
+<svg class="plate" viewBox="0 0 360 172" aria-hidden="true" stroke="currentColor" stroke-width=".85" fill="none">
+  <defs>
+    <pattern id="grid-requests-to-tasks" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r=".8" stroke="none" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="172" fill="url(#grid-requests-to-tasks)" fill-opacity=".32" stroke="none"/>
+  <path d="M16 20h8m-4-4v8m316-4h8m-4-4v8M16 152h8m-4-4v8m316-4h8m-4-4v8"/>
+  <g transform="translate(180 86)">
+    <path d="M-200 -42 C-88 -185 -70 155 0 0 S85 -86 200 -28"/>
+    <path d="M-200 -39 C-88 -175 -70 150 0 0 S85 -81 200 -26"/>
+    <path d="M-200 -36 C-88 -165 -70 145 0 0 S85 -76 200 -24"/>
+    <path d="M-200 -33 C-88 -155 -70 140 0 0 S85 -71 200 -22"/>
+    <path d="M-200 -30 C-88 -145 -70 135 0 0 S85 -66 200 -20"/>
+    <path d="M-200 -27 C-88 -135 -70 130 0 0 S85 -61 200 -18"/>
+    <path d="M-200 -24 C-88 -125 -70 125 0 0 S85 -56 200 -16"/>
+    <path d="M-200 -21 C-88 -115 -70 120 0 0 S85 -51 200 -14"/>
+    <path d="M-200 -18 C-88 -105 -70 115 0 0 S85 -46 200 -12"/>
+    <path d="M-200 -15 C-88 -95 -70 110 0 0 S85 -41 200 -10"/>
+    <path d="M-200 -12 C-88 -85 -70 105 0 0 S85 -36 200 -8"/>
+    <path d="M-200 -9 C-88 -75 -70 100 0 0 S85 -31 200 -6"/>
+    <path d="M-200 -6 C-88 -65 -70 95 0 0 S85 -26 200 -4"/>
+    <path d="M-200 -3 C-88 -55 -70 90 0 0 S85 -21 200 -2"/>
+    <path d="M-200 0 C-88 -45 -70 85 0 0 S85 -16 200 0"/>
+    <path d="M-200 3 C-88 -35 -70 80 0 0 S85 -11 200 2"/>
+    <path d="M-200 6 C-88 -25 -70 75 0 0 S85 -6 200 4"/>
+    <path d="M-200 9 C-88 -15 -70 70 0 0 S85 -1 200 6"/>
+    <path d="M-200 12 C-88 -5 -70 65 0 0 S85 4 200 8"/>
+    <path d="M-200 15 C-88 5 -70 60 0 0 S85 9 200 10"/>
+    <path d="M-200 18 C-88 15 -70 55 0 0 S85 14 200 12"/>
+    <path d="M-200 21 C-88 25 -70 50 0 0 S85 19 200 14"/>
+    <path d="M-200 24 C-88 35 -70 45 0 0 S85 24 200 16"/>
+    <path d="M-200 27 C-88 45 -70 40 0 0 S85 29 200 18"/>
+    <path d="M-200 30 C-88 55 -70 35 0 0 S85 34 200 20"/>
+    <path d="M-200 33 C-88 65 -70 30 0 0 S85 39 200 22"/>
+    <path d="M-200 36 C-88 75 -70 25 0 0 S85 44 200 24"/>
+    <path d="M-200 39 C-88 85 -70 20 0 0 S85 49 200 26"/>
+    <path d="M-200 42 C-88 95 -70 15 0 0 S85 54 200 28"/>
+    <path d="M0-72V72" stroke-dasharray="2 4"/>
+    <rect x="-5" y="-5" width="10" height="10" fill="var(--paper)" transform="rotate(45)"/>
+  </g>
+</svg>
 
+  <p class="eyebrow"><a href="../../#work"><span aria-hidden="true">←</span> All work</a> · Lazerhouse</p>
+  <h1>From vague requests to ready development tasks</h1>
+  <p class="pitch">At Lazerhouse, I&#39;m the person who turns business requests into development tasks. Here I explain what changed and what goes into a “ready” task.</p>
+
+  </header>
   <dl class="prar">
-    <div><dt class="mono">Problem</dt><dd>Requests reached developers as raw complaints; tasks bounced back for clarification</dd></div>
-    <div><dt class="mono">My role</dt><dd>The single point where a request becomes a task</dd></div>
-    <div><dt class="mono">What I did</dt><dd>Clarifying interview, check of current system behaviour, spec with repro path, priority against SLA</dd></div>
-    <div><dt class="mono">Result</dt><dd>Tasks reach development ready to start, without another clarification round</dd></div>
+    <div id="problem"><dt>Problem</dt><dd>Requests reached developers as raw complaints; tasks bounced back for clarification
+    </dd></div>
+    <div id="role"><dt>My role</dt><dd>The single point where a request becomes a task
+    </dd></div>
+    <div id="action"><dt>What I did</dt><dd>Clarifying interview, check of current system behaviour, spec with repro path, priority against SLA
+    </dd></div>
+    <div id="result"><dt>Result</dt><dd>Each task reaches development with a spec, a repro path and a priority
+      <span class="see">See: <a href="#ready">What&#39;s in a ready task</a></span>
+    </dd></div>
   </dl>
 
-
-  <section>
-    <h2>The situation</h2>
-    <p>Requests from the business arrived as complaints or one-line wishes. Developers sent them back with questions, and each round cost days.</p>
-  </section>
-  <section>
-    <h2>What I changed</h2>
-    <p>Every request now passes one step before development. I interview the requester, check how the system behaves today, write the spec with a reproduction path and acceptance criteria, and set a priority against the service level.</p>
-  </section>
-  <section>
-    <h2>What it gave the team</h2>
-    <p>Tasks reach development ready to start. Developers spend their time building instead of asking.</p>
+  <section class="terms" aria-labelledby="terms-h">
+    <h2 id="terms-h" class="label">Terms used here</h2>
+    <dl>
+      <div><dt>Spec</dt><dd>the written task a developer works from.</dd></div>
+      <div><dt>Repro path</dt><dd>the steps that make the problem happen again.</dd></div>
+      <div><dt>SLA</dt><dd>the agreed time to respond to a problem.</dd></div>
+    </dl>
   </section>
 
-  <footer class="used">
-    <h2 class="mono">Skills used</h2>
-    <div class="chips">
-      <span class="chip plain">Requirements elicitation</span>
-      <span class="chip plain">User stories &amp; acceptance criteria</span>
-      <span class="chip plain">Stakeholder management</span>
-      <span class="chip plain">System analysis</span>
-      <span class="chip plain">Jira</span>
-      <span class="chip plain">Confluence</span>
-    </div>
-  </footer>
+
+  <section id="ready" aria-labelledby="ready-h">
+    <h2 id="ready-h">What&#39;s in a ready task</h2>
+    <p>A ready task has these four parts.</p>
+    <ol class="steps">
+      <li>A clear description of the problem.</li>
+      <li>The steps that make the problem happen again.</li>
+      <li>Acceptance criteria: checks that show when the work is done.</li>
+      <li>A priority based on the SLA.</li>
+    </ol>
+    <p><a href="../../#how-i-work">See a made-up example on the home page</a></p>
+  </section>
+
+  <section id="skills" class="used" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills used in this case</h2>
+    <ul class="evidence">
+      <li id="skill-system-analysis"><span class="chip">System analysis</span> <span class="where">Used in: <a href="#action">What I did</a></span></li>
+      <li id="skill-requirements-elicitation"><span class="chip">Requirements elicitation</span> <span class="where">Used in: <a href="#action">What I did</a></span></li>
+      <li id="skill-stakeholder-management"><span class="chip">Stakeholder management</span> <span class="where">Used in: <a href="#role">My role</a></span></li>
+      <li id="skill-user-stories-acceptance-criteria"><span class="chip">User stories &amp; acceptance criteria</span> <span class="where">Used in: <a href="#ready">What&#39;s in a ready task</a></span></li>
+    </ul>
+  </section>
 </article>
 
 </main>
 <footer class="foot">
-  <div class="contacts">
-    <a href="mailto:cv@aliases.feshchenko.org">✉️ cv@aliases.feshchenko.org</a>
-    <a href="https://linkedin.com/in/jerzyf" rel="me">💼 LinkedIn</a>
-    <a href="../../cv.pdf">📄 CV (PDF)</a>
-  </div>
-  <p class="fine mono">📍 Kyiv, Ukraine · remote · no cookies, no tracking · code MIT, text CC BY-ND 4.0</p>
+  <nav class="contacts" aria-label="Contact">
+    <a href="mailto:cv@aliases.feshchenko.org">cv@aliases.feshchenko.org</a>
+    <a href="https://linkedin.com/in/jerzyf" rel="me">LinkedIn</a>
+    <a href="../../cv.pdf" hreflang="en" type="application/pdf">CV · PDF · English</a>
+  </nav>
+  <p class="fine">Kyiv, Ukraine · remote · No cookies, no tracking. Code MIT, text CC BY-ND 4.0.</p>
 </footer>
 <script src="../../assets/site.js" defer></script>
 </body>

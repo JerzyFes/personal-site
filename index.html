@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="umbra-ember" data-variant="ember" data-mode="night">
+<html lang="en" data-theme="umbra-cyanotype-dec" data-variant="cyanotype-dec" data-mode="night">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yehor Feshchenko</title>
-<meta name="description" content="Yehor Feshchenko, system analyst in Kyiv. Requirements, integrations and AI features, with case studies.">
+<title>Yehor Feshchenko · System Analyst · AI Integration</title>
+<meta name="description" content="I&#39;m Yehor Feshchenko, a system analyst in Kyiv. I turn vague business requests into tasks developers can work on. Three case studies and a short demo.">
+<link rel="canonical" href="https://yehor.feshchenko.org/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Yehor Feshchenko">
-<meta property="og:description" content="Yehor Feshchenko, system analyst in Kyiv. Requirements, integrations and AI features, with case studies.">
+<meta property="og:title" content="Yehor Feshchenko · System Analyst · AI Integration">
+<meta property="og:description" content="I&#39;m Yehor Feshchenko, a system analyst in Kyiv. I turn vague business requests into tasks developers can work on. Three case studies and a short demo.">
+<meta property="og:url" content="https://yehor.feshchenko.org/">
 <meta property="og:image" content="https://yehor.feshchenko.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,10 +19,10 @@
 <script>
 /* Pre-paint: Umbra variant follows the season, mode follows the saved choice, then the OS. */
 (function () {
-  var m = new Date().getMonth(), v = ["ash","ash","plum","plum","plum","pine","pine","pine","ember","ember","ember","ash"][m];
+  var m = new Date().getMonth(), v = ["cyanotype-jan", "cyanotype-feb", "corona-mar", "corona-apr", "corona-may", "corona-jun", "corona-jul", "corona-aug", "cyanotype-sep", "cyanotype-oct", "cyanotype-nov", "cyanotype-dec"][m];
   var mode = null;
   try { mode = localStorage.getItem("mode"); } catch (e) {}
-  if (!mode) mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+  if (mode !== "day" && mode !== "night") mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
   var r = document.documentElement;
   r.classList.add("js");
   r.dataset.variant = v; r.dataset.mode = mode;
@@ -32,199 +35,446 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="home mono" href="index.html"><span class="mark" aria-hidden="true">◈</span> Yehor Feshchenko</a>
-  <button class="mode" type="button" aria-label="Switch light or dark mode"><span aria-hidden="true">◐</span> <span class="mode-label">mode</span></button>
+  <a class="home" href="./"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M16 1 31 16 16 31 1 16Zm0 7-8 8 8 8 8-8Z"/><path d="M16 12 20 16 16 20 12 16Z"/></svg>
+    <span>Yehor Feshchenko</span>
+  </a>
+  <nav class="anchors">
+    <a href="./#work">Selected work</a>
+    <a href="./#career">Career</a>
+    <a href="./#skills">Skills</a>
+  </nav>
+  <div class="tools">
+    <button class="mode" type="button" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◐</span> Light mode</button>
+  </div>
 </header>
 <main id="main">
-<section class="hero">
-  <p class="eyebrow mono">System Analyst · AI Integration</p>
-  <h1>Yehor Feshchenko</h1>
-  <p class="pitch">I turn vague business requests into work a team can build, and I run my own multi-agent AI system every day.</p>
-  <dl class="meta mono">
+<section class="hero" aria-labelledby="top-h">
+  <a class="horizon" href="#how-i-work">
+    <canvas aria-hidden="true" width="1600" height="1200"></canvas>
+    <span class="sky-link">How I turn a request into a task <span aria-hidden="true">↓</span></span>
+  </a>
+  <div class="intro">
+  <p class="eyebrow">System Analyst · AI Integration</p>
+  <h1 id="top-h"><span>Yehor</span> <span>Feshchenko</span></h1>
+  <p class="pitch">I&#39;m a system analyst in Kyiv. I turn vague business requests into tasks developers can start without another round of questions. I also run a personal AI system every day. One orchestrator agent hands tasks to worker agents, and scripts check their work.</p>
+  <ul class="actions" aria-label="Contact">
+    <li><a class="btn primary" href="mailto:cv@aliases.feshchenko.org"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> Email</a></li>
+    <li><a class="btn" href="https://linkedin.com/in/jerzyf" rel="me">LinkedIn <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li>
+    <li><a class="btn" href="cv.pdf" hreflang="en" type="application/pdf"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> <span>CV<span class="format"> · PDF · English</span></span></a></li>
+  </ul>
+  </div>
+  <dl class="meta">
     <div><dt>now</dt><dd>Senior System Analyst · Lazerhouse</dd></div>
-    <div><dt>analyst since</dt><dd>Sep 2023</dd></div>
+    <div><dt>analyst</dt><dd>since Sep 2023</dd></div>
     <div><dt>based</dt><dd>Kyiv, Ukraine · remote</dd></div>
   </dl>
 </section>
 
-<section class="demo" aria-labelledby="demo-h">
-  <h2 id="demo-h">How I work</h2>
-  <p class="hint">A made-up request, typical of the real ones. Step through what happens to it.</p>
-  <div class="stage stepper" data-steps="4" data-labels="What I ask first|What I check|The task I write|Ready?|Again">
-    <ol class="rail mono" aria-hidden="true">
-      <li class="done">heard</li>
-      <li>asked</li>
-      <li>checked</li>
-      <li>written</li>
-      <li>ready</li>
+<section id="work" class="band" aria-labelledby="work-h">
+  <div class="band-h">
+    <h2 id="work-h">Selected work</h2>
+    <p class="hint">Two cases from my job and one personal project. Each result links to the details in the case study.</p>
+  </div>
+  <ol class="work">
+    <li class="study requests-to-tasks">
+      
+<svg class="plate" viewBox="0 0 360 172" aria-hidden="true" stroke="currentColor" stroke-width=".85" fill="none">
+  <defs>
+    <pattern id="grid-requests-to-tasks" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r=".8" stroke="none" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="172" fill="url(#grid-requests-to-tasks)" fill-opacity=".32" stroke="none"/>
+  <path d="M16 20h8m-4-4v8m316-4h8m-4-4v8M16 152h8m-4-4v8m316-4h8m-4-4v8"/>
+  <g transform="translate(180 86)">
+    <path d="M-200 -42 C-88 -185 -70 155 0 0 S85 -86 200 -28"/>
+    <path d="M-200 -39 C-88 -175 -70 150 0 0 S85 -81 200 -26"/>
+    <path d="M-200 -36 C-88 -165 -70 145 0 0 S85 -76 200 -24"/>
+    <path d="M-200 -33 C-88 -155 -70 140 0 0 S85 -71 200 -22"/>
+    <path d="M-200 -30 C-88 -145 -70 135 0 0 S85 -66 200 -20"/>
+    <path d="M-200 -27 C-88 -135 -70 130 0 0 S85 -61 200 -18"/>
+    <path d="M-200 -24 C-88 -125 -70 125 0 0 S85 -56 200 -16"/>
+    <path d="M-200 -21 C-88 -115 -70 120 0 0 S85 -51 200 -14"/>
+    <path d="M-200 -18 C-88 -105 -70 115 0 0 S85 -46 200 -12"/>
+    <path d="M-200 -15 C-88 -95 -70 110 0 0 S85 -41 200 -10"/>
+    <path d="M-200 -12 C-88 -85 -70 105 0 0 S85 -36 200 -8"/>
+    <path d="M-200 -9 C-88 -75 -70 100 0 0 S85 -31 200 -6"/>
+    <path d="M-200 -6 C-88 -65 -70 95 0 0 S85 -26 200 -4"/>
+    <path d="M-200 -3 C-88 -55 -70 90 0 0 S85 -21 200 -2"/>
+    <path d="M-200 0 C-88 -45 -70 85 0 0 S85 -16 200 0"/>
+    <path d="M-200 3 C-88 -35 -70 80 0 0 S85 -11 200 2"/>
+    <path d="M-200 6 C-88 -25 -70 75 0 0 S85 -6 200 4"/>
+    <path d="M-200 9 C-88 -15 -70 70 0 0 S85 -1 200 6"/>
+    <path d="M-200 12 C-88 -5 -70 65 0 0 S85 4 200 8"/>
+    <path d="M-200 15 C-88 5 -70 60 0 0 S85 9 200 10"/>
+    <path d="M-200 18 C-88 15 -70 55 0 0 S85 14 200 12"/>
+    <path d="M-200 21 C-88 25 -70 50 0 0 S85 19 200 14"/>
+    <path d="M-200 24 C-88 35 -70 45 0 0 S85 24 200 16"/>
+    <path d="M-200 27 C-88 45 -70 40 0 0 S85 29 200 18"/>
+    <path d="M-200 30 C-88 55 -70 35 0 0 S85 34 200 20"/>
+    <path d="M-200 33 C-88 65 -70 30 0 0 S85 39 200 22"/>
+    <path d="M-200 36 C-88 75 -70 25 0 0 S85 44 200 24"/>
+    <path d="M-200 39 C-88 85 -70 20 0 0 S85 49 200 26"/>
+    <path d="M-200 42 C-88 95 -70 15 0 0 S85 54 200 28"/>
+    <path d="M0-72V72" stroke-dasharray="2 4"/>
+    <rect x="-5" y="-5" width="10" height="10" fill="var(--paper)" transform="rotate(45)"/>
+  </g>
+</svg>
+
+      <p class="org"><span aria-hidden="true">01 / </span>Lazerhouse</p>
+      <h3><a href="work/requests-to-tasks/">From vague requests to ready development tasks <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p class="result"><span class="k">Result</span> <a href="work/requests-to-tasks/#ready">Each task reaches development with a spec, a repro path and a priority</a></p>
+    </li>
+    <li class="study exocortex">
+      
+<svg class="plate" viewBox="0 0 360 172" aria-hidden="true" stroke="currentColor" stroke-width=".85" fill="none">
+  <defs>
+    <pattern id="grid-exocortex" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r=".8" stroke="none" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="172" fill="url(#grid-exocortex)" fill-opacity=".32" stroke="none"/>
+  <path d="M16 20h8m-4-4v8m316-4h8m-4-4v8M16 152h8m-4-4v8m316-4h8m-4-4v8"/>
+  <g transform="translate(180 86)">
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(0.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(7.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(15.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(22.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(30.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(37.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(45.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(52.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(60.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(67.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(75.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(82.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(90.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(97.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(105.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(112.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(120.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(127.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(135.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(142.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(150.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(157.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(165.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(172.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(180.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(187.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(195.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(202.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(210.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(217.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(225.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(232.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(240.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(247.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(255.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(262.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(270.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(277.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(285.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(292.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(300.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(307.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(315.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(322.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(330.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(337.5)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(345.0)"/>
+    <ellipse cx="30" rx="42" ry="25" transform="rotate(352.5)"/>
+    <circle r="80" stroke-dasharray="1 5"/>
+    <path d="M-180 0h100M80 0h100"/>
+  </g>
+</svg>
+
+      <p class="org"><span aria-hidden="true">02 / </span>personal project</p>
+      <h3><a href="work/exocortex/">Exocortex, a multi-agent AI system I run every day <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p class="result"><span class="k">Result</span> <a href="work/exocortex/#checks">I use it daily. Guard scripts block the actions their rules name, such as an agent&#39;s git push.</a></p>
+    </li>
+    <li class="study access-management">
+      
+<svg class="plate" viewBox="0 0 360 172" aria-hidden="true" stroke="currentColor" stroke-width=".85" fill="none">
+  <defs>
+    <pattern id="grid-access-management" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r=".8" stroke="none" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="172" fill="url(#grid-access-management)" fill-opacity=".32" stroke="none"/>
+  <path d="M16 20h8m-4-4v8m316-4h8m-4-4v8M16 152h8m-4-4v8m316-4h8m-4-4v8"/>
+  <g transform="translate(180 86)">
+    <g transform="rotate(0)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+    <g transform="rotate(120)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+    <g transform="rotate(240)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+  </g>
+</svg>
+
+      <p class="org"><span aria-hidden="true">03 / </span>Lazerhouse</p>
+      <h3><a href="work/access-management/">Access to nine internal systems, as a process <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p class="result"><span class="k">Result</span> <a href="work/access-management/#flow">Access changes follow one documented path, and revocation is tied to a person leaving</a></p>
+    </li>
+  </ol>
+</section>
+
+<section id="how-i-work" class="band demo" aria-labelledby="demo-h">
+  <div class="band-h">
+    <h2 id="demo-h">How I turn a request into a task</h2>
+    <p class="hint">This made-up request is typical of real requests. Each answer fills in one line of the task and clarifies one vague word. <span class="js-only">Pick a question.</span></p>
+    <div class="signal js-only" role="progressbar" aria-label="The task as it takes shape"
+         aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+      <canvas width="720" height="560" aria-hidden="true"></canvas>
+      <div class="signal-track" aria-hidden="true">
+        <span data-part="wrong">Bug</span>
+        <span data-part="slow">Speed</span>
+        <span data-part="fix">Done when</span>
+      </div>
+    </div>
+  </div>
+  <div class="stage spec-demo" data-say-ready="Ready to build. One assumption is still open." data-say-reset="Started over. All lines are empty.">
+    <figure class="ask">
+      <blockquote><p>“The sales report is <span class="vague" data-v="slow">slow<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span> and <span class="vague" data-v="wrong">sometimes wrong<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span>. Can you <span class="vague" data-v="fix">fix it<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span>?”</p></blockquote>
+      <figcaption>A one-line request from the sales team</figcaption>
+    </figure>
+    <h3 class="sub">Questions I can ask</h3>
+    <ol class="questions">
+      <li data-q="wrong">
+        <p class="qbtn"
+          data-say="Line “Bug” is filled in. It clears up “sometimes wrong”."
+          data-unsay="Line “Bug” is empty again."><span class="qn" aria-hidden="true">1</span><span>What&#39;s wrong? Can you show me one case?</span></p>
+        <div class="answer">
+          <p><span class="k">Answer</span> Some returns are missing when we filter by week.</p>
+          <p><span class="k">I check</span> The system counts a return booked on a Sunday in the following week.</p>
+        </div>
+      </li>
+      <li data-q="slow">
+        <p class="qbtn"
+          data-say="Line “Speed” is filled in. It clears up “slow”."
+          data-unsay="Line “Speed” is empty again."><span class="qn" aria-hidden="true">2</span><span>How slow is it, and what would be fast enough?</span></p>
+        <div class="answer">
+          <p><span class="k">Answer</span> It takes about 40 seconds to open. Under 5 seconds would be fine.</p>
+        </div>
+      </li>
+      <li data-q="fix">
+        <p class="qbtn"
+          data-say="Line “Done when” is filled in. It clears up “fix it”."
+          data-unsay="Line “Done when” is empty again."><span class="qn" aria-hidden="true">3</span><span>Who uses the report, and what does “fixed” mean to them?</span></p>
+        <div class="answer">
+          <p><span class="k">Answer</span> Twelve regional managers use it for planning. “Fixed” means the numbers match the bookings.</p>
+        </div>
+      </li>
     </ol>
-    <p class="ask">“The sales report is <span class="vague">slow</span> and <span class="vague">sometimes wrong</span>. Can you <span class="vague">fix it</span>?”<span class="who mono">a one-line request from the sales team, Monday morning</span></p>
-    <div class="layer" data-layer="1">
-      <h3 class="mono">1 · Questions I ask</h3>
-      <ul class="qa">
-        <li><span aria-hidden="true">❓</span><span>Which report, and who opens it? <em>The weekly report by region, used by 12 managers.</em></span></li>
-        <li><span aria-hidden="true">❓</span><span>How slow? <em>About 40 seconds to open.</em></span></li>
-        <li><span aria-hidden="true">❓</span><span>Wrong how? <em>Some returns are missing when you filter by week.</em></span></li>
-      </ul>
+    <h3 class="sub">The task as it takes shape</h3>
+    <dl class="spec">
+      <div class="line" id="line-wrong" data-line="wrong">
+        <dt>Bug</dt>
+        <dd><span class="fill">A return booked on a Sunday is counted in the following week. To see this, book a return on a Sunday and open the report for that week.</span><span class="empty">Not known yet</span>
+          <span class="src">Question 1 clears up “sometimes wrong”.</span></dd>
+      </div>
+      <div class="line" id="line-slow" data-line="slow">
+        <dt>Speed</dt>
+        <dd><span class="fill">The report takes about 40 seconds to open. It should open in under 5 seconds.</span><span class="empty">Not known yet</span>
+          <span class="src">Question 2 clears up “slow”.</span></dd>
+      </div>
+      <div class="line" id="line-fix" data-line="fix">
+        <dt>Done when</dt>
+        <dd><span class="fill">Each return is counted in the week it was booked. The report opens in under 5 seconds.</span><span class="empty">Not known yet</span>
+          <span class="src">Question 3 clears up “fix it”.</span></dd>
+      </div>
+    </dl>
+    <div class="ready">
+      <p><span class="pass"><span aria-hidden="true">✓</span> Ready to build.</span> A developer can start without another round of questions.</p>
+      <p><span class="warn"><span aria-hidden="true">!</span> Still open:</span> We assume the week runs from Monday to Sunday in every region. I confirm this with sales before release.</p>
     </div>
-    <div class="layer" data-layer="2">
-      <h3 class="mono">2 · What I check in the system</h3>
-      <ul class="qa">
-        <li><span aria-hidden="true">🔎</span><span>Reproduced it. A return booked on a Sunday lands in the next week.</span></li>
-        <li><span aria-hidden="true">🔎</span><span>The 40 seconds come from recalculating all history every time the report opens.</span></li>
-      </ul>
-    </div>
-    <div class="layer" data-layer="3">
-      <h3 class="mono">3 · The task I write</h3>
-      <dl class="spec">
-        <dt class="mono">Problem</dt><dd>The weekly report counts Sunday returns in the wrong week, and it takes about 40 seconds to open.</dd>
-        <dt class="mono">Reproduce</dt><dd>Book a return on a Sunday, open the report for that week, and the return is missing.</dd>
-        <dt class="mono">Accept when</dt><dd>
-          <p><b class="mono">Given</b> a return booked on a Sunday, <b class="mono">when</b> I open that week, <b class="mono">then</b> it is counted in that week.</p>
-          <p><b class="mono">Given</b> the report is opened, <b class="mono">then</b> it loads in under 5 seconds.</p>
-        </dd>
-        <dt class="mono">Priority</dt><dd>P2: wrong numbers in a report people use for decisions.</dd>
-      </dl>
-    </div>
-    <div class="layer" data-layer="4">
-      <p class="ready mono">✅ Ready for development. No questions left.</p>
-    </div>
-    <div class="ctl">
-      <button class="btn" type="button" data-act="back" disabled>← back</button>
-      <button class="btn primary" type="button" data-act="next">▶ What I ask first</button>
-    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+    <div class="ctl"><button class="btn" type="button" data-act="reset">Start over</button></div>
+    <p class="note">I&#39;ve simplified this. A real request takes more questions and more checks in the system.</p>
   </div>
 </section>
 
-<section class="now" aria-labelledby="now-h">
-  <h2 id="now-h">Now</h2>
-  <ul>
-    <li><span class="k mono">Building</span> acceptance criteria for AI features, and the guardrails that make an AI agent safe to rely on</li>
-    <li><span class="k mono">Running</span> a personal multi-agent system that routes tasks between AI models and checks their work</li>
+<section id="now" class="band" aria-labelledby="now-h">
+  <div class="band-h"><h2 id="now-h">Now</h2></div>
+  <ul class="now">
+    <li><span class="k">Building</span> acceptance criteria for AI features: checks that show whether a feature works. Also guardrails: limits that make an AI agent safer to rely on.</li>
+    <li><span class="k">Running</span> a personal AI system where one orchestrator agent gives each task to a worker agent suited to it. A fresh reviewer checks the result.</li>
+    <li><span class="k">Deciding</span> with a written method in which each piece of evidence is graded before I choose and a model from another vendor reviews the work independently.</li>
+    <li><span class="k">Open to</span> new roles.</li>
   </ul>
 </section>
 
-<section class="career" aria-labelledby="career-h">
-  <h2 id="career-h">Career</h2>
-  <p class="hint">Each block is a role, drawn to scale in time. Pick one to read what I did there.</p>
-  <div class="ruler" role="group" aria-label="Roles over time">
-    <button type="button" class="seg" data-role="0" aria-pressed="false"
-      style="left:2.381%;width:33.333%"
-      title="Technical Support Manager">Technical Support Manager</button>
-    <button type="button" class="seg" data-role="1" aria-pressed="false"
-      style="left:35.714%;width:16.667%"
-      title="Technical Account Manager">Technical Account Manager</button>
-    <button type="button" class="seg" data-role="2" aria-pressed="false"
-      style="left:52.381%;width:36.905%"
-      title="Middle System Analyst">Middle System Analyst</button>
-    <button type="button" class="seg on" data-role="3" aria-pressed="true"
-      style="left:89.286%;width:7.143%"
-      title="Senior System Analyst">Senior System Analyst</button>
+<section id="career" class="band" aria-labelledby="career-h">
+  <div class="band-h">
+    <h2 id="career-h">Career</h2>
+    <p class="hint">Newest first. Each bar shows when I held the role. Open a role to read what I did.</p>
   </div>
-  <div class="ticks mono" aria-hidden="true">
-    <span style="left:0.000%">2020</span>
-    <span style="left:14.286%">2021</span>
-    <span style="left:28.571%">2022</span>
-    <span style="left:42.857%">2023</span>
-    <span style="left:57.143%">2024</span>
-    <span style="left:71.429%">2025</span>
-    <span style="left:85.714%">2026</span>
-  </div>
-  <article class="role" data-role="0">
-    <h3>Technical Support Manager</h3>
-    <p class="when mono">Samsung Electronics Ukraine · Mar 2020 – Jun 2022</p>
-    <ul>
-      <li>Diagnosed issues from vague user reports; escalated to developers with repro steps and impact</li>
-      <li>Wrote troubleshooting guides from recurring cases, moving repeat issues to self-serve resolution</li>
-      <li>Technical pre-sales and live-chat support for the online business unit</li>
-      <li>Turned recurring issues and chat-quality patterns into feedback for scripts and materials</li>
-    </ul>
-  </article>
-  <article class="role" data-role="1">
-    <h3>Technical Account Manager</h3>
-    <p class="when mono">Lazerhouse · Jul 2022 – Aug 2023</p>
-    <ul>
-      <li>Support and account management for the systems I later analysed</li>
-      <li>Owned work accounts and service access, which later became the access-management process</li>
-    </ul>
-  </article>
-  <article class="role" data-role="2">
-    <h3>Middle System Analyst</h3>
-    <p class="when mono">Lazerhouse · Sep 2023 – Mar 2026</p>
-    <ul>
-      <li>Turned vague business requests into specified, prioritised development tasks</li>
-      <li>Translated requirements between business stakeholders and developers in both directions</li>
-      <li>Analysed incidents across CRM, 1C, website and payment integrations and documented each case</li>
-    </ul>
-  </article>
-  <article class="role on" data-role="3">
-    <h3>Senior System Analyst</h3>
-    <p class="when mono">Lazerhouse · Apr 2026 – Present</p>
-    <ul>
-      <li>Own requirements end to end, from elicitation and scoping to dev handoff and UAT</li>
-      <li>Designed and own the access-management process for 9 internal systems (request, approval, provisioning, revocation)</li>
-      <li>Analyse incidents across CRM, 1C, website and payment integrations and turn recurring ones into process changes</li>
-    </ul>
-  </article>
-</section>
-
-<section class="map" aria-labelledby="map-h">
-  <h2 id="map-h">Skills ↔ work</h2>
-  <p class="hint">Pick a skill to see where I used it. Pick it again to clear.</p>
-  <div class="map-grid">
-    <div class="skills">
-      <h3 class="mono">Analysis</h3>
-      <div class="chips">
-        <button type="button" class="chip" aria-pressed="false" data-skill="Business analysis">Business analysis</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="System analysis">System analysis</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="Requirements elicitation">Requirements elicitation</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="User stories &amp; acceptance criteria">User stories &amp; acceptance criteria</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="BPMN">BPMN</button>
-        <span class="chip plain">UML</span>
-        <span class="chip plain">Data modeling</span>
-        <button type="button" class="chip" aria-pressed="false" data-skill="Stakeholder management">Stakeholder management</button>
-        <span class="chip plain">Scrum</span>
-        <span class="chip plain">UAT</span>
-      </div>
-      <h3 class="mono">Tools</h3>
-      <div class="chips">
-        <button type="button" class="chip" aria-pressed="false" data-skill="Jira">Jira</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="Confluence">Confluence</button>
-        <span class="chip plain">REST APIs</span>
-        <span class="chip plain">Postman</span>
-        <span class="chip plain">SQL</span>
-      </div>
-      <h3 class="mono">AI</h3>
-      <div class="chips">
-        <button type="button" class="chip" aria-pressed="false" data-skill="Large Language Models (LLM)">Large Language Models (LLM)</button>
-        <span class="chip plain">Retrieval-Augmented Generation (RAG)</span>
-        <button type="button" class="chip" aria-pressed="false" data-skill="Prompt engineering">Prompt engineering</button>
-        <button type="button" class="chip" aria-pressed="false" data-skill="Agent workflows / MCP">Agent workflows / MCP</button>
-      </div>
+  <div class="career">
+    <div class="years" aria-hidden="true">
+      <span style="left:0.000%">2020</span>
+      <span style="left:14.286%">2021</span>
+      <span style="left:28.571%">2022</span>
+      <span style="left:42.857%">2023</span>
+      <span style="left:57.143%">2024</span>
+      <span style="left:71.429%">2025</span>
+      <span style="left:85.714%">2026</span>
     </div>
-    <div class="cases" aria-live="polite">
-      <a class="card" href="work/exocortex/index.html" data-skills="Large Language Models (LLM)|Agent workflows / MCP|Prompt engineering|System analysis|User stories &amp; acceptance criteria">
-        <span class="org mono">personal project</span>
-        <strong>Exocortex, a multi-agent AI system I run daily</strong>
-        <span class="sum">A plain-file knowledge base worked by several AI agents, with task routing, guardrails and human approval on anything that leaves the machine.</span>
-      </a>
-      <a class="card" href="work/requests-to-tasks/index.html" data-skills="Requirements elicitation|User stories &amp; acceptance criteria|Stakeholder management|System analysis|Jira|Confluence">
-        <span class="org mono">Lazerhouse</span>
-        <strong>From vague requests to ready development tasks</strong>
-        <span class="sum">The point where a business request becomes a task a developer can start without another round of questions.</span>
-      </a>
-      <a class="card" href="work/access-management/index.html" data-skills="Business analysis|BPMN|Stakeholder management|Requirements elicitation">
-        <span class="org mono">Lazerhouse</span>
-        <strong>Access to nine internal systems, as a process</strong>
-        <span class="sum">Joiners, movers and leavers across nine internal systems, turned from ad-hoc requests into an auditable process.</span>
-      </a>
+    <div class="periods js-only" role="group" aria-labelledby="career-h">
+      <button type="button" aria-controls="role-samsung-electronics-ukraine-2020-03"
+              aria-label="Technical Support Manager · Mar 2020 – Jun 2022"
+              title="Technical Support Manager · Samsung Electronics Ukraine"
+              style="left:2.381%;width:33.333%"></button>
+      <button type="button" aria-controls="role-lazerhouse-2022-07"
+              aria-label="Technical Account Manager · Jul 2022 – Aug 2023"
+              title="Technical Account Manager · Lazerhouse"
+              style="left:35.714%;width:16.667%"></button>
+      <button type="button" aria-controls="role-lazerhouse-2023-09"
+              aria-label="Middle System Analyst · Sep 2023 – Mar 2026"
+              title="Middle System Analyst · Lazerhouse"
+              style="left:52.381%;width:36.905%"></button>
+      <button type="button" aria-controls="role-lazerhouse-2026-04"
+              aria-label="Senior System Analyst · Apr 2026 – Present"
+              title="Senior System Analyst · Lazerhouse"
+              style="left:89.286%;width:10.714%"></button>
     </div>
+    <ol class="roles">
+      <li>
+        <details class="role" id="role-lazerhouse-2026-04" open>
+          <summary>
+            <span class="rt">Senior System Analyst</span>
+            <span class="rm">Lazerhouse · Apr 2026 – Present</span>
+            <span class="bar" aria-hidden="true"><span style="left:89.286%;width:10.714%"></span></span>
+          </summary>
+          <ul>
+            <li>Own requirements end to end, from elicitation and scoping to dev handoff and UAT</li>
+            <li>Designed and own the access-management process for 9 internal systems (request, approval, provisioning, revocation)</li>
+            <li>Analyse incidents across CRM, 1C, website and payment integrations and turn recurring ones into process changes</li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="role" id="role-lazerhouse-2023-09">
+          <summary>
+            <span class="rt">Middle System Analyst</span>
+            <span class="rm">Lazerhouse · Sep 2023 – Mar 2026</span>
+            <span class="bar" aria-hidden="true"><span style="left:52.381%;width:36.905%"></span></span>
+          </summary>
+          <ul>
+            <li>Turned vague business requests into specified, prioritised development tasks</li>
+            <li>Translated requirements between business stakeholders and developers in both directions</li>
+            <li>Analysed incidents across CRM, 1C, website and payment integrations and documented each case</li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="role" id="role-lazerhouse-2022-07">
+          <summary>
+            <span class="rt">Technical Account Manager</span>
+            <span class="rm">Lazerhouse · Jul 2022 – Aug 2023</span>
+            <span class="bar" aria-hidden="true"><span style="left:35.714%;width:16.667%"></span></span>
+          </summary>
+          <ul>
+            <li>Support for the systems I later analysed, and management of user accounts in them</li>
+            <li>Owned work accounts and service access, which later became the access-management process</li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="role" id="role-samsung-electronics-ukraine-2020-03">
+          <summary>
+            <span class="rt">Technical Support Manager</span>
+            <span class="rm">Samsung Electronics Ukraine · Mar 2020 – Jun 2022</span>
+            <span class="bar" aria-hidden="true"><span style="left:2.381%;width:33.333%"></span></span>
+          </summary>
+          <ul>
+            <li>Diagnosed issues from vague user reports; escalated to developers with repro steps and impact</li>
+            <li>Wrote troubleshooting guides from recurring cases, moving repeat issues to self-serve resolution</li>
+            <li>Technical pre-sales and live-chat support for the online business unit</li>
+            <li>Turned recurring issues and chat-quality patterns into feedback for scripts and materials</li>
+          </ul>
+        </details>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="more" aria-labelledby="more-h">
-  <h2 id="more-h">Also</h2>
-  <dl class="meta mono">
+<section id="skills" class="band" aria-labelledby="skills-h">
+  <div class="band-h">
+    <h2 id="skills-h">Skills</h2>
+    <p class="hint">◈ marks a skill I used in a case study. The link takes you to where I used it.</p>
+  </div>
+  <div class="skills">
+    <h3 class="label" id="group-analysis">Analysis</h3>
+    <ul class="chips" aria-labelledby="group-analysis">
+      <li><a class="chip linked" href="work/access-management/#skill-business-analysis"><span class="mark" aria-hidden="true">◈</span> Business analysis</a></li>
+      <li><a class="chip linked" href="work/requests-to-tasks/#skill-system-analysis"><span class="mark" aria-hidden="true">◈</span> System analysis</a></li>
+      <li><a class="chip linked" href="work/requests-to-tasks/#skill-requirements-elicitation"><span class="mark" aria-hidden="true">◈</span> Requirements elicitation</a></li>
+      <li><a class="chip linked" href="work/requests-to-tasks/#skill-user-stories-acceptance-criteria"><span class="mark" aria-hidden="true">◈</span> User stories &amp; acceptance criteria</a></li>
+      <li><a class="chip linked" href="work/access-management/#skill-bpmn"><span class="mark" aria-hidden="true">◈</span> BPMN</a></li>
+      <li><span class="chip">UML</span></li>
+      <li><span class="chip">Data modeling</span></li>
+      <li><a class="chip linked" href="work/requests-to-tasks/#skill-stakeholder-management"><span class="mark" aria-hidden="true">◈</span> Stakeholder management</a></li>
+      <li><span class="chip">Scrum</span></li>
+      <li><span class="chip">UAT</span></li>
+    </ul>
+    <h3 class="label" id="group-tools">Tools</h3>
+    <ul class="chips" aria-labelledby="group-tools">
+      <li><span class="chip">Jira</span></li>
+      <li><span class="chip">Confluence</span></li>
+      <li><span class="chip">REST APIs</span></li>
+      <li><span class="chip">Postman</span></li>
+      <li><span class="chip">SQL</span></li>
+    </ul>
+    <h3 class="label" id="group-ai">AI</h3>
+    <ul class="chips" aria-labelledby="group-ai">
+      <li><a class="chip linked" href="work/exocortex/#skill-large-language-models-llm"><span class="mark" aria-hidden="true">◈</span> Large Language Models (LLM)</a></li>
+      <li><span class="chip">Retrieval-Augmented Generation (RAG)</span></li>
+      <li><a class="chip linked" href="work/exocortex/#skill-prompt-engineering"><span class="mark" aria-hidden="true">◈</span> Prompt engineering</a></li>
+      <li><a class="chip linked" href="work/exocortex/#skill-agent-workflows-mcp"><span class="mark" aria-hidden="true">◈</span> Agent workflows / MCP</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="more" class="band" aria-labelledby="more-h">
+  <div class="band-h"><h2 id="more-h">Also</h2></div>
+  <dl class="facts">
     <div><dt>languages</dt><dd>English · B2+ · Ukrainian · native · Russian · native</dd></div>
     <div><dt>education</dt><dd>BA, Philology (Slavic Languages and Literatures, incl. Translation), Taras Shevchenko National University of Kyiv, Jun 2021</dd></div>
   </dl>
@@ -232,13 +482,15 @@
 
 </main>
 <footer class="foot">
-  <div class="contacts">
-    <a href="mailto:cv@aliases.feshchenko.org">✉️ cv@aliases.feshchenko.org</a>
-    <a href="https://linkedin.com/in/jerzyf" rel="me">💼 LinkedIn</a>
-    <a href="cv.pdf">📄 CV (PDF)</a>
-  </div>
-  <p class="fine mono">📍 Kyiv, Ukraine · remote · no cookies, no tracking · code MIT, text CC BY-ND 4.0</p>
+  <nav class="contacts" aria-label="Contact">
+    <a href="mailto:cv@aliases.feshchenko.org">cv@aliases.feshchenko.org</a>
+    <a href="https://linkedin.com/in/jerzyf" rel="me">LinkedIn</a>
+    <a href="cv.pdf" hreflang="en" type="application/pdf">CV · PDF · English</a>
+  </nav>
+  <p class="fine">Kyiv, Ukraine · remote · No cookies, no tracking. Code MIT, text CC BY-ND 4.0.</p>
 </footer>
 <script src="assets/site.js" defer></script>
+<script src="assets/horizon.js" defer></script>
+<script src="assets/signal.js" defer></script>
 </body>
 </html>

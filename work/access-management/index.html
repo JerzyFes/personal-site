@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="umbra-ember" data-variant="ember" data-mode="night">
+<html lang="en" data-theme="umbra-cyanotype-dec" data-variant="cyanotype-dec" data-mode="night">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Access to nine internal systems, as a process · Yehor Feshchenko</title>
-<meta name="description" content="Joiners, movers and leavers across nine internal systems, turned from ad-hoc requests into an auditable process.">
+<title>Access to nine internal systems, as a process · Yehor Feshchenko, System Analyst · AI Integration</title>
+<meta name="description" content="At Lazerhouse, I own accounts and access for 9 internal systems. I designed one documented path for access changes, from request and approval to provisioning and revocation.">
+<link rel="canonical" href="https://yehor.feshchenko.org/work/access-management/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Access to nine internal systems, as a process · Yehor Feshchenko">
-<meta property="og:description" content="Joiners, movers and leavers across nine internal systems, turned from ad-hoc requests into an auditable process.">
+<meta property="og:title" content="Access to nine internal systems, as a process · Yehor Feshchenko, System Analyst · AI Integration">
+<meta property="og:description" content="At Lazerhouse, I own accounts and access for 9 internal systems. I designed one documented path for access changes, from request and approval to provisioning and revocation.">
+<meta property="og:url" content="https://yehor.feshchenko.org/work/access-management/">
 <meta property="og:image" content="https://yehor.feshchenko.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,10 +19,10 @@
 <script>
 /* Pre-paint: Umbra variant follows the season, mode follows the saved choice, then the OS. */
 (function () {
-  var m = new Date().getMonth(), v = ["ash","ash","plum","plum","plum","pine","pine","pine","ember","ember","ember","ash"][m];
+  var m = new Date().getMonth(), v = ["cyanotype-jan", "cyanotype-feb", "corona-mar", "corona-apr", "corona-may", "corona-jun", "corona-jul", "corona-aug", "cyanotype-sep", "cyanotype-oct", "cyanotype-nov", "cyanotype-dec"][m];
   var mode = null;
   try { mode = localStorage.getItem("mode"); } catch (e) {}
-  if (!mode) mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
+  if (mode !== "day" && mode !== "night") mode = matchMedia("(prefers-color-scheme: light)").matches ? "day" : "night";
   var r = document.documentElement;
   r.classList.add("js");
   r.dataset.variant = v; r.dataset.mode = mode;
@@ -32,55 +35,134 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="home mono" href="../../index.html"><span class="mark" aria-hidden="true">◈</span> Yehor Feshchenko</a>
-  <button class="mode" type="button" aria-label="Switch light or dark mode"><span aria-hidden="true">◐</span> <span class="mode-label">mode</span></button>
+  <a class="home" href="../../"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="currentColor"><path d="M16 1 31 16 16 31 1 16Zm0 7-8 8 8 8 8-8Z"/><path d="M16 12 20 16 16 20 12 16Z"/></svg>
+    <span>Yehor Feshchenko</span>
+  </a>
+  <nav class="anchors">
+    <a href="../../#work">Selected work</a>
+    <a href="../../#career">Career</a>
+    <a href="../../#skills">Skills</a>
+  </nav>
+  <div class="tools">
+    <button class="mode" type="button" aria-pressed="false"><span class="mode-icon" aria-hidden="true">◐</span> Light mode</button>
+  </div>
 </header>
 <main id="main">
-<article class="case">
-  <p class="eyebrow mono"><a href="../../index.html">← all work</a> · Lazerhouse</p>
-  <h1>Access to nine internal systems, as a process</h1>
-  <p class="pitch">Joiners, movers and leavers across nine internal systems, turned from ad-hoc requests into an auditable process.</p>
+<article class="case access-management">
+  <header class="chapter">
+  
+<svg class="plate" viewBox="0 0 360 172" aria-hidden="true" stroke="currentColor" stroke-width=".85" fill="none">
+  <defs>
+    <pattern id="grid-access-management" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r=".8" stroke="none" fill="currentColor"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="172" fill="url(#grid-access-management)" fill-opacity=".32" stroke="none"/>
+  <path d="M16 20h8m-4-4v8m316-4h8m-4-4v8M16 152h8m-4-4v8m316-4h8m-4-4v8"/>
+  <g transform="translate(180 86)">
+    <g transform="rotate(0)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+    <g transform="rotate(120)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+    <g transform="rotate(240)">
+      <path transform="translate(0 0)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="1.0"/>
+      <path transform="translate(0 -6)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.935"/>
+      <path transform="translate(0 -12)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.87"/>
+      <path transform="translate(0 -18)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.8049999999999999"/>
+      <path transform="translate(0 -24)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.74"/>
+      <path transform="translate(0 -30)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.675"/>
+      <path transform="translate(0 -36)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.61"/>
+      <path transform="translate(0 -42)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.5449999999999999"/>
+      <path transform="translate(0 -48)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.48"/>
+      <path transform="translate(0 -54)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.41500000000000004"/>
+      <path transform="translate(0 -60)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.35"/>
+      <path transform="translate(0 -66)" d="M0 0l58 33.5v-67L0-67l-58 33.5v67Z" stroke-opacity="0.2849999999999999"/>
+    </g>
+  </g>
+</svg>
 
+  <p class="eyebrow"><a href="../../#work"><span aria-hidden="true">←</span> All work</a> · Lazerhouse</p>
+  <h1>Access to nine internal systems, as a process</h1>
+  <p class="pitch">At Lazerhouse, I own accounts and access for 9 internal systems. I designed one documented path for access changes, from request and approval to provisioning and revocation.</p>
+
+  </header>
   <dl class="prar">
-    <div><dt class="mono">Problem</dt><dd>Access to internal systems was granted ad hoc; nobody could say who had what</dd></div>
-    <div><dt class="mono">My role</dt><dd>Owner of accounts and access across 9 internal systems</dd></div>
-    <div><dt class="mono">What I did</dt><dd>Role-based needs map; request → approval → provisioning → revocation, revocation tied to leaving</dd></div>
-    <div><dt class="mono">Result</dt><dd>Joiner and leaver changes became an auditable process, not ad-hoc requests</dd></div>
+    <div id="problem"><dt>Problem</dt><dd>Access to internal systems was granted ad hoc; nobody could say who had what
+    </dd></div>
+    <div id="role"><dt>My role</dt><dd>Owner of accounts and access across 9 internal systems
+    </dd></div>
+    <div id="action"><dt>What I did</dt><dd>Role-based needs map; request → approval → provisioning → revocation, revocation tied to leaving
+    </dd></div>
+    <div id="result"><dt>Result</dt><dd>Access changes follow one documented path, and revocation is tied to a person leaving
+      <span class="see">See: <a href="#flow">One process for every change</a></span>
+    </dd></div>
   </dl>
 
-
-  <section>
-    <h2>The situation</h2>
-    <p>Access to internal systems was granted by request, case by case. Nobody could answer &quot;who has access to what&quot; without asking around.</p>
-  </section>
-  <section>
-    <h2>What I designed</h2>
-    <p>A map of which roles need which systems, and one flow for every change, from request to approval to provisioning to revocation. Revocation is tied to a person leaving, so it cannot be forgotten.</p>
-  </section>
-  <section>
-    <h2>What it gave the company</h2>
-    <p>Access changes became a process with a record, not a favour. The question &quot;who has what&quot; has an answer.</p>
+  <section class="terms" aria-labelledby="terms-h">
+    <h2 id="terms-h" class="label">Terms used here</h2>
+    <dl>
+      <div><dt>Ad hoc</dt><dd>case by case, with no fixed rule.</dd></div>
+      <div><dt>Provisioning</dt><dd>creating the account and giving it the agreed rights.</dd></div>
+      <div><dt>Revocation</dt><dd>removing access.</dd></div>
+      <div><dt>Auditable</dt><dd>each change leaves a record someone can check later.</dd></div>
+    </dl>
   </section>
 
-  <footer class="used">
-    <h2 class="mono">Skills used</h2>
-    <div class="chips">
-      <span class="chip plain">Business analysis</span>
-      <span class="chip plain">BPMN</span>
-      <span class="chip plain">Stakeholder management</span>
-      <span class="chip plain">Requirements elicitation</span>
-    </div>
-  </footer>
+
+  <section id="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">One process for every change</h2>
+    <p>The process starts with a map of which roles need which systems. Each change then goes through four steps.</p>
+    <ol class="steps">
+      <li>Request: someone asks for access to a system.</li>
+      <li>Approval: the request is approved.</li>
+      <li>Provisioning: the account is created with the agreed rights.</li>
+      <li>Revocation: access is removed. This step is tied to a person leaving.</li>
+    </ol>
+  </section>
+
+  <section id="skills" class="used" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills used in this case</h2>
+    <ul class="evidence">
+      <li id="skill-business-analysis"><span class="chip">Business analysis</span> <span class="where">Used in: <a href="#action">What I did</a></span></li>
+      <li id="skill-requirements-elicitation"><span class="chip">Requirements elicitation</span> <span class="where">Used in: <a href="#action">What I did</a></span></li>
+      <li id="skill-bpmn"><span class="chip">BPMN</span> <span class="where">Used in: <a href="#flow">One process for every change</a></span></li>
+      <li id="skill-stakeholder-management"><span class="chip">Stakeholder management</span> <span class="where">Used in: <a href="#role">My role</a></span></li>
+    </ul>
+  </section>
 </article>
 
 </main>
 <footer class="foot">
-  <div class="contacts">
-    <a href="mailto:cv@aliases.feshchenko.org">✉️ cv@aliases.feshchenko.org</a>
-    <a href="https://linkedin.com/in/jerzyf" rel="me">💼 LinkedIn</a>
-    <a href="../../cv.pdf">📄 CV (PDF)</a>
-  </div>
-  <p class="fine mono">📍 Kyiv, Ukraine · remote · no cookies, no tracking · code MIT, text CC BY-ND 4.0</p>
+  <nav class="contacts" aria-label="Contact">
+    <a href="mailto:cv@aliases.feshchenko.org">cv@aliases.feshchenko.org</a>
+    <a href="https://linkedin.com/in/jerzyf" rel="me">LinkedIn</a>
+    <a href="../../cv.pdf" hreflang="en" type="application/pdf">CV · PDF · English</a>
+  </nav>
+  <p class="fine">Kyiv, Ukraine · remote · No cookies, no tracking. Code MIT, text CC BY-ND 4.0.</p>
 </footer>
 <script src="../../assets/site.js" defer></script>
 </body>

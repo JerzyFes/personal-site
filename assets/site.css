@@ -1,11 +1,11 @@
 /* yehor.feshchenko.org. Colours come only from umbra.css (generated); this file never holds a hex.
    Space: 4 8 12 14 16 18 24 32 48 px. Radius: 6 inline, 10 panels, 999 pills (28px or taller).
    Breakpoints: 1100, 860, 520. Motion: 120ms for state, 200ms for panels; none when reduced. */
-@font-face { font-family: "Literata"; src: url("fonts/literata-display.woff2") format("woff2"); font-weight: 400 740; font-display: swap; }
-@font-face { font-family: "Umbra Sans"; src: url("fonts/umbra-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Umbra Sans"; src: url("fonts/umbra-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Umbra Mono"; src: url("fonts/umbra-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Umbra Mono"; src: url("fonts/umbra-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-display.woff2?v=0c4d9194f0") format("woff2"); font-weight: 400 740; font-display: swap; }
+@font-face { font-family: "Umbra Sans"; src: url("fonts/umbra-sans-400.woff2?v=bcaeb55fd3") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Umbra Sans"; src: url("fonts/umbra-sans-700.woff2?v=c276ddb04f") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Umbra Mono"; src: url("fonts/umbra-mono-400.woff2?v=4058b4bcdb") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Umbra Mono"; src: url("fonts/umbra-mono-700.woff2?v=2003aaf3a4") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --font-sans: "Umbra Sans", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -114,7 +114,7 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 
 /* The illustration and the text share a baseline, with no text over the print. */
 .hero { display: grid; grid-template-columns: 49% 51%; align-items: center; }
-.intro { grid-area: 1 / 1; padding: 48px 0; position: relative; }
+.intro { grid-area: 1 / 1; padding: 48px 0; position: relative; z-index: 1; }
 .horizon { grid-area: 1 / 2; margin: 0 -6% 0 -12%; display: block; position: relative; text-decoration: none; }
 .horizon canvas {
   width: 100%; height: auto; display: block;
@@ -144,6 +144,8 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
 .hero h1 { font-size: 5.75rem; font-weight: 500; letter-spacing: -.035em; line-height: 1.01; margin: 16px 0 24px -.035em; }
 .hero h1 span { display: block; }
 .intro .pitch { max-width: min(96%, 26em); font: 400 1.25rem/1.46 var(--font-sans); text-wrap: pretty; }
+.open-to { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--bright-white); font: 700 1.125rem/1.4 var(--font-sans); }
+.open-to::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .actions { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0; margin: 0; }
 .actions .btn { max-width: 100%; min-height: 48px; font-size: 1.0625rem; font-weight: 400; border-radius: 6px; border-color: var(--quiet); background: transparent; }
 .actions .primary { font-weight: 700; }
@@ -171,7 +173,8 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
   .hero h1 { grid-area: 2/1; align-self: start; font-size: 3.25rem; }
   .horizon { grid-area: 1/2/3; margin: 0 -6% 0 0; }
   .intro .pitch { grid-column: 1/-1; max-width: none; margin-top: 16px; }
-  .actions { grid-column: 1/-1; margin-bottom: 32px; }
+  .actions, .open-to { grid-column: 1/-1; }
+  .actions { margin-bottom: 32px; }
   .horizon canvas { mask-image: linear-gradient(to right, transparent, black 18% 85%, transparent), linear-gradient(transparent, black 11% 85%, transparent); }
   .meta { flex-wrap: wrap; gap: 12px 24px; }
 }
@@ -179,7 +182,8 @@ a.chip:hover { border-color: var(--ink); color: var(--ink); }
   .hero { grid-template-columns: minmax(0,1fr); }
   .intro .eyebrow { font-size: .8125rem; gap: 8px; }
   .hero h1 { grid-row: 2; margin: 12px 0 0; font-size: 3.375rem; }
-  .horizon { grid-area: 3/1; margin: 0 -5%; width: 110%; }
+  .horizon { grid-area: auto/1; margin: 0 -5%; width: 110%; }
+  .actions { margin-bottom: 8px; }
   .intro .pitch { font-size: 1.125rem; }
   .actions .btn { font-size: 1rem; padding-inline: 8px; gap: 4px; }
   .actions li { flex: auto; }
@@ -433,7 +437,8 @@ html:not(.js) .js-only { display: none; }
 .prar dt { color: var(--etch); }
 .case .pitch { margin: 0; }
 @media (max-width: 620px) {
-  .chapter .plate { width: 100%; float: none; margin: 0 0 24px; }
+  .chapter { display: flex; flex-direction: column; }
+  .chapter .plate { width: 100%; float: none; order: 1; margin: 24px 0 0; }
 }
 
 .case > section { margin-top: 48px; }
@@ -487,6 +492,14 @@ html:not(.js) .js-only { display: none; }
 .case .flow-demo .stage { margin-top: 8px; }
 .evidence { grid-template-columns: minmax(0,1fr); list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .evidence li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+.onward { display: grid; gap: 16px; margin-top: 48px; padding: 24px 0 0; border-top: 1px solid var(--edge); }
+.onward p { margin: 0; }
+.next .label { display: block; margin-bottom: 4px; }
+.next a { font: 600 1.375rem/1.35 var(--font-serif); letter-spacing: -.02em; color: var(--bright-white); text-decoration-color: var(--etch); }
+.next a:hover { color: var(--accent); }
+.write { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font: 400 1rem/1.5 var(--font-sans); }
+.write .btn { border-radius: 6px; }
 
 /* 404 */
 .nf { margin-top: 32px; max-width: 68ch; }

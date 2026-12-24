@@ -29,8 +29,8 @@
   r.dataset.theme = "umbra-" + v + (mode === "day" ? "-day" : "");
 })();
 </script>
-<link rel="stylesheet" href="assets/umbra.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/umbra.css?v=830e952982">
+<link rel="stylesheet" href="assets/site.css?v=ac4f53ebc7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,20 +49,21 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="top-h">
-  <a class="horizon" href="#how-i-work">
-    <canvas aria-hidden="true" width="1600" height="1200"></canvas>
-    <span class="sky-link">How I turn a request into a task <span aria-hidden="true">↓</span></span>
-  </a>
   <div class="intro">
   <p class="eyebrow">System Analyst · AI Integration</p>
   <h1 id="top-h"><span>Yehor</span> <span>Feshchenko</span></h1>
   <p class="pitch">I&#39;m a system analyst in Kyiv. I turn vague business requests into tasks developers can start without another round of questions. I also run a personal AI system every day. One orchestrator agent hands tasks to worker agents, and scripts check their work.</p>
+  <p class="open-to">Open to new roles</p>
   <ul class="actions" aria-label="Contact">
     <li><a class="btn primary" href="mailto:cv@aliases.feshchenko.org"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg> Email</a></li>
     <li><a class="btn" href="https://linkedin.com/in/jerzyf" rel="me">LinkedIn <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li>
     <li><a class="btn" href="cv.pdf" hreflang="en" type="application/pdf"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> <span>CV<span class="format"> · PDF · English</span></span></a></li>
   </ul>
   </div>
+  <a class="horizon" href="#how-i-work">
+    <canvas aria-hidden="true" width="1600" height="1200"></canvas>
+    <span class="sky-link">How I turn a request into a task <span aria-hidden="true">↓</span></span>
+  </a>
   <dl class="meta">
     <div><dt>now</dt><dd>Senior System Analyst · Lazerhouse</dd></div>
     <div><dt>analyst</dt><dd>since Sep 2023</dd></div>
@@ -123,7 +124,7 @@
 
       <p class="org"><span aria-hidden="true">01 / </span>Lazerhouse</p>
       <h3><a href="work/requests-to-tasks/">From vague requests to ready development tasks <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-      <p class="result"><span class="k">Result</span> <a href="work/requests-to-tasks/#ready">Each task reaches development with a spec, a repro path and a priority</a></p>
+      <p class="result"><span class="k">Result</span> <a href="work/requests-to-tasks/#ready">Each task reaches development with a spec, a repro path and a priority.</a></p>
     </li>
     <li class="study exocortex">
       
@@ -251,7 +252,7 @@
 
       <p class="org"><span aria-hidden="true">03 / </span>Lazerhouse</p>
       <h3><a href="work/access-management/">Access to nine internal systems, as a process <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
-      <p class="result"><span class="k">Result</span> <a href="work/access-management/#flow">Access changes follow one documented path, and revocation is tied to a person leaving</a></p>
+      <p class="result"><span class="k">Result</span> <a href="work/access-management/#flow">Access changes follow one documented path, and revocation is tied to a person leaving.</a></p>
     </li>
   </ol>
 </section>
@@ -259,7 +260,7 @@
 <section id="how-i-work" class="band demo" aria-labelledby="demo-h">
   <div class="band-h">
     <h2 id="demo-h">How I turn a request into a task</h2>
-    <p class="hint">This made-up request is typical of real requests. Each answer fills in one line of the task and clarifies one vague word. <span class="js-only">Pick a question.</span></p>
+    <p class="hint">This made-up request is typical of real requests. Each answer fills in one line of the task and clarifies one vague word. <span class="js-only">You can open the other two questions.</span></p>
     <div class="signal js-only" role="progressbar" aria-label="The task as it takes shape"
          aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
       <canvas width="720" height="560" aria-hidden="true"></canvas>
@@ -270,7 +271,7 @@
       </div>
     </div>
   </div>
-  <div class="stage spec-demo" data-say-ready="Ready to build. One assumption is still open." data-say-reset="Started over. All lines are empty.">
+  <div class="stage spec-demo" data-say-ready="Ready to build. One assumption is still open." data-say-reset="The first question is open again. Its line is filled in. The other two are empty.">
     <figure class="ask">
       <blockquote><p>“The sales report is <span class="vague" data-v="slow">slow<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span> and <span class="vague" data-v="wrong">sometimes wrong<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span>. Can you <span class="vague" data-v="fix">fix it<span class="vm" aria-hidden="true"><span class="vq">?</span><span class="vok">✓</span></span></span>?”</p></blockquote>
       <figcaption>A one-line request from the sales team</figcaption>
@@ -337,7 +338,6 @@
     <li><span class="k">Building</span> acceptance criteria for AI features: checks that show whether a feature works. Also guardrails: limits that make an AI agent safer to rely on.</li>
     <li><span class="k">Running</span> a personal AI system where one orchestrator agent gives each task to a worker agent suited to it. A fresh reviewer checks the result.</li>
     <li><span class="k">Deciding</span> with a written method in which each piece of evidence is graded before I choose and a model from another vendor reviews the work independently.</li>
-    <li><span class="k">Open to</span> new roles.</li>
   </ul>
 </section>
 
@@ -489,8 +489,8 @@
   </nav>
   <p class="fine">Kyiv, Ukraine · remote · No cookies, no tracking. Code MIT, text CC BY-ND 4.0.</p>
 </footer>
-<script src="assets/site.js" defer></script>
-<script src="assets/horizon.js" defer></script>
-<script src="assets/signal.js" defer></script>
+<script src="assets/site.js?v=2b3a7dc317" defer></script>
+<script src="assets/horizon.js?v=9ff59127ab" defer></script>
+<script src="assets/signal.js?v=dbdc6dc806" defer></script>
 </body>
 </html>

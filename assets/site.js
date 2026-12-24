@@ -80,8 +80,11 @@
         sdStatus.textContent = on ? btn.dataset.say + (ready ? " " + sd.dataset.sayReady : "") : btn.dataset.unsay;
       });
     });
+    // The first question starts open, so a reader who clicks nothing still sees a real answer and its line.
+    setAsked(questions[0], true);
+    drawReady();
     sd.querySelector("[data-act=reset]").addEventListener("click", function () {
-      each(questions, function (li) { setAsked(li, false); });
+      each(questions, function (li) { setAsked(li, li === questions[0]); });
       clearFresh();
       drawReady();
       sdStatus.textContent = sd.dataset.sayReset;
